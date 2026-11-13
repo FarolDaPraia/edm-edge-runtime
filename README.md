@@ -1,5 +1,7 @@
 # edm-edge-runtime
 
+[![CI](https://github.com/FarolDaPraia/edm-edge-runtime/actions/workflows/ci.yml/badge.svg)](https://github.com/FarolDaPraia/edm-edge-runtime/actions/workflows/ci.yml)
+
 Edge runtime of **EDM (Energy Data Management)**: a vendor-agnostic platform that turns
 heterogeneous energy-asset protocols (Modbus, MQTT, …) into one semantic event model and
 ships it securely to the cloud.
