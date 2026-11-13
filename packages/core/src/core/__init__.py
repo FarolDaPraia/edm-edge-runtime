@@ -1,0 +1,1 @@
+"""EDM Edge Core package."""

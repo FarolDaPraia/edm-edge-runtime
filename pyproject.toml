@@ -1,0 +1,63 @@
+[project]
+name = "edm-edge"
+version = "0.1.0"
+description = "EDM Edge Monorepo — Event Bus, Adapter SDK, Mini-App Framework, Connector Client"
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.uv.workspace]
+members = [
+    "packages/core",
+    "packages/event-bus",
+    "packages/adapter",
+    "packages/miniapp_frame",
+    "packages/connector-client",
+    "miniapps/apps_edge",
+    "miniapps/raw-recorder",
+    "miniapps/on-demand-upload",
+    "miniapps/bitshake-console",
+    "miniapps/pv-monitoring",
+    "hw_adapters/bitShake",
+]
+
+[tool.uv.sources]
+core = { workspace = true }
+event-bus = { workspace = true }
+adapter = { workspace = true }
+miniapp-frame = { workspace = true }
+connector-client = { workspace = true }
+raw-recorder = { workspace = true }
+on-demand-upload = { workspace = true }
+bitshake-console = { workspace = true }
+pv-monitoring = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "pre-commit>=3.8",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+markers = [
+    "live_aws: requires AWS IoT credentials and physical MT631 — manual run only (EE-08-F9-US2)",
+]
+testpaths = [
+    "packages/core/tests",
+    "packages/event-bus/tests",
+    "packages/adapter/tests",
+    "packages/miniapp_frame/tests",
+    "packages/connector-client/tests",
+    "miniapps/apps_edge/tests",
+    "miniapps/raw-recorder/tests",
+    "miniapps/on-demand-upload/tests",
+    "miniapps/bitshake-console/tests",
+    "miniapps/pv-monitoring/tests",
+    "hw_adapters/bitShake/tests",
+    "tools",
+    "tests/integration",
+]

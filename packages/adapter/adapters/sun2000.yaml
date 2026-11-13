@@ -1,0 +1,174 @@
+# Huawei SUN2000 Modbus TCP adapter config (EE-10-F2).
+#
+# Addresses follow the SUN2000MA Issue 08 register map (32000-based block).
+# The transport's `register_base: 32000` offsets the wire address; pymodbus
+# does NOT auto-translate absolute addresses (verified via spike on
+# 2026-05-10).
+
+adapter:
+  id: sun2000-pv
+  description: Huawei SUN2000 string inverter (PV)
+
+hardware:
+  transport:
+    type: modbus_tcp
+    host: localhost
+    port: 5020
+    unit_id: 1
+    poll_interval_seconds: 5.0
+    read_timeout_seconds: 3.0
+    max_reconnect_interval_seconds: 60
+    max_gap: 5
+    register_base: 32000
+  format:
+    type: modbus_registers
+
+domain_config:
+  domain: pv
+  identification_key: register
+  technical_fields:
+    - function_code
+    - exception_code
+
+monitoring:
+  drift_threshold_seconds: 60
+
+# --- signals[] (US2) -------------------------------------------------------
+# Big-endian register order ("ABCD") matches the SUN2000 wire layout.
+signals:
+  - id: device_status
+    vendor_signal: "32000"
+    unit: status
+    register_type: holding
+    address: 32000
+    data_type: UINT16
+    scale_factor: 1.0
+
+  - id: fault_code
+    vendor_signal: "32008"
+    unit: code
+    register_type: holding
+    address: 32008
+    data_type: UINT16
+    scale_factor: 1.0
+
+  - id: mppt1_voltage
+    vendor_signal: "32016"
+    unit: V
+    register_type: holding
+    address: 32016
+    data_type: UINT16
+    scale_factor: 0.1
+  - id: mppt1_current
+    vendor_signal: "32017"
+    unit: A
+    register_type: holding
+    address: 32017
+    data_type: UINT16
+    scale_factor: 0.01
+  - id: mppt2_voltage
+    vendor_signal: "32018"
+    unit: V
+    register_type: holding
+    address: 32018
+    data_type: UINT16
+    scale_factor: 0.1
+  - id: mppt2_current
+    vendor_signal: "32019"
+    unit: A
+    register_type: holding
+    address: 32019
+    data_type: UINT16
+    scale_factor: 0.01
+  - id: mppt3_voltage
+    vendor_signal: "32020"
+    unit: V
+    register_type: holding
+    address: 32020
+    data_type: UINT16
+    scale_factor: 0.1
+  - id: mppt3_current
+    vendor_signal: "32021"
+    unit: A
+    register_type: holding
+    address: 32021
+    data_type: UINT16
+    scale_factor: 0.01
+  - id: mppt4_voltage
+    vendor_signal: "32022"
+    unit: V
+    register_type: holding
+    address: 32022
+    data_type: UINT16
+    scale_factor: 0.1
+  - id: mppt4_current
+    vendor_signal: "32023"
+    unit: A
+    register_type: holding
+    address: 32023
+    data_type: UINT16
+    scale_factor: 0.01
+
+  - id: active_power_total
+    vendor_signal: "32064"
+    unit: kW
+    register_type: holding
+    address: 32064
+    data_type: INT32
+    word_order: ABCD
+    scale_factor: 0.001  # raw value is 1 W; sample stored in kW
+
+  - id: daily_energy_yield
+    vendor_signal: "32106"
+    unit: kWh
+    register_type: holding
+    address: 32106
+    data_type: UINT32
+    word_order: ABCD
+    scale_factor: 0.01
+
+  - id: total_energy_yield
+    vendor_signal: "32114"
+    unit: kWh
+    register_type: holding
+    address: 32114
+    data_type: UINT32
+    word_order: ABCD
+    scale_factor: 0.1
+
+# --- mapping[] (US3 + US4) -------------------------------------------------
+mapping:
+  # US3 — measurement events
+  - edm_event: ActivePowerMeasured
+    samples:
+      - signal_id: active_power_total
+      - signal_id: mppt1_voltage
+      - signal_id: mppt1_current
+      - signal_id: mppt2_voltage
+      - signal_id: mppt2_current
+      - signal_id: mppt3_voltage
+      - signal_id: mppt3_current
+      - signal_id: mppt4_voltage
+      - signal_id: mppt4_current
+    behavior: HIGH_FREQ_1S
+
+  - edm_event: DailyEnergyYield
+    samples:
+      - signal_id: daily_energy_yield
+    behavior: LOW_FREQ
+
+  - edm_event: TotalEnergyYield
+    samples:
+      - signal_id: total_energy_yield
+    behavior: LOW_FREQ
+
+  # US4 — domain events (FLANK)
+  - edm_event: DeviceStatusChanged
+    samples:
+      - signal_id: device_status
+    behavior: FLANK
+
+  - edm_event: FaultDetected
+    samples:
+      - signal_id: fault_code
+    behavior: FLANK

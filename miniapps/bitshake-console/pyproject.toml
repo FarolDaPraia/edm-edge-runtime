@@ -1,0 +1,17 @@
+[project]
+name = "bitshake-console"
+version = "0.1.0"
+description = "EE-07-F9 Walking Skeleton Console Mini-App — bitShake EDMEvents auf stdout"
+requires-python = ">=3.12"
+dependencies = [
+    "core",
+    "miniapp-frame",
+    "connector-client",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bitshake_console"]

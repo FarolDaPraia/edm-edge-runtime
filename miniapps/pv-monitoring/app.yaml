@@ -1,0 +1,35 @@
+# EE-10-F4 PV monitoring MiniApp — uc_micro_app pattern with two applications.
+#
+# `pv_measurement` flushes every report_interval_seconds (default 900s = 15 min)
+# and submits MeasurementEvents (Active Power, Daily/Total Energy).
+# `pv_domain_events` submits each DomainEvent (DeviceStatusChanged, FaultDetected)
+# within ≤ 1s of receipt — no batching.
+#
+# Subscriptions are kept in code (`PvMonitoringApp.subscriptions`) — this
+# YAML is documentation/manifest only, mirroring bitshake-console.
+
+app:
+  name: pv_monitoring
+  version: "0.1.0"
+  type: uc_micro_app
+  description: >-
+    PV monitoring use case — Huawei SUN2000 string inverter. One MiniApp,
+    two report identities: pv_measurement (15-min cadence) and
+    pv_domain_events (FLANK-driven, ≤ 1s).
+
+subscriptions:
+  - event_name: ActivePowerMeasured
+  - event_name: DailyEnergyYield
+  - event_name: TotalEnergyYield
+  - event_name: DeviceStatusChanged
+  - event_name: FaultDetected
+
+report:
+  applications:
+    - application_name: pv_measurement
+      cadence_seconds: 900
+    - application_name: pv_domain_events
+      cadence: flank
+
+commands:
+  accepts: false

@@ -1,0 +1,174 @@
+adapter:
+  id: bitShake
+  description: bitShake Smart Meter Reader (MT631 Tasmota) — MQTT/JSON
+
+hardware:
+  transport:
+    type: mqtt
+    broker: "192.168.178.63"
+    port: 1883
+    topic: "tele/smr/#"
+  format:
+    type: json
+
+domain_config:
+  domain: Metering
+  identification_key: device_id
+
+monitoring:
+  drift_threshold_seconds: 60
+
+# 18 raw signals (3×voltage + 3×current + total_power + 3×phase_power
+# + frequency + 5×angle + 2×energy import/export). Each carries
+# `unit` so the technical identity is explicit.
+signals:
+  - id: voltage_L1
+    vendor_signal: "$.MT631.Volt_p1"
+    unit: V
+  - id: voltage_L2
+    vendor_signal: "$.MT631.Volt_p2"
+    unit: V
+  - id: voltage_L3
+    vendor_signal: "$.MT631.Volt_p3"
+    unit: V
+  - id: current_L1
+    vendor_signal: "$.MT631.Curr_p1"
+    unit: A
+  - id: current_L2
+    vendor_signal: "$.MT631.Curr_p2"
+    unit: A
+  - id: current_L3
+    vendor_signal: "$.MT631.Curr_p3"
+    unit: A
+  - id: total_active_power
+    vendor_signal: "$.MT631.Power"
+    unit: W
+  - id: power_L1
+    vendor_signal: "$.MT631.power_L1"
+    unit: W
+  - id: power_L2
+    vendor_signal: "$.MT631.power_L2"
+    unit: W
+  - id: power_L3
+    vendor_signal: "$.MT631.power_L3"
+    unit: W
+  - id: frequency
+    vendor_signal: "$.MT631.Freq"
+    unit: Hz
+  - id: angle_L1
+    vendor_signal: "$.MT631.angle_L1"
+    unit: deg
+  - id: angle_L2
+    vendor_signal: "$.MT631.angle_L2"
+    unit: deg
+  - id: angle_L3
+    vendor_signal: "$.MT631.angle_L3"
+    unit: deg
+  - id: angle_L2_relative_L1
+    vendor_signal: "$.MT631.angle_L2_L1"
+    unit: deg
+  - id: angle_L3_relative_L1
+    vendor_signal: "$.MT631.angle_L3_L1"
+    unit: deg
+  - id: cumulative_active_energy_import
+    vendor_signal: "$.MT631.E_in"
+    unit: kWh
+  - id: cumulative_active_energy_export
+    vendor_signal: "$.MT631.E_out"
+    unit: kWh
+
+# 8 event-centric mappings using atomic_snapshot. Phase-angle bundles
+# absolute (L1/L2/L3) and relative (L2_REL_L1, L3_REL_L1) samples in one
+# event because bitShake emits them atomically in the same MQTT receive.
+# CumulativeActiveEnergyRead appears twice with different static_fields
+# (IMPORT/EXPORT) — distinct signal_ids, so no Rule 4 violation.
+mapping:
+  - edm_event: VoltageMeasured
+    samples:
+      - signal_id: voltage_L1
+        static_fields:
+          phase: L1
+      - signal_id: voltage_L2
+        static_fields:
+          phase: L2
+      - signal_id: voltage_L3
+        static_fields:
+          phase: L3
+    behavior: HIGH_FREQ_1S
+    strategy: atomic_snapshot
+
+  - edm_event: CurrentMeasured
+    samples:
+      - signal_id: current_L1
+        static_fields:
+          phase: L1
+      - signal_id: current_L2
+        static_fields:
+          phase: L2
+      - signal_id: current_L3
+        static_fields:
+          phase: L3
+    behavior: HIGH_FREQ_1S
+    strategy: atomic_snapshot
+
+  - edm_event: TotalActivePowerMeasured
+    samples:
+      - signal_id: total_active_power
+    behavior: HIGH_FREQ_1S
+    strategy: atomic_snapshot
+
+  - edm_event: PhaseActivePowerMeasured
+    samples:
+      - signal_id: power_L1
+        static_fields:
+          phase: L1
+      - signal_id: power_L2
+        static_fields:
+          phase: L2
+      - signal_id: power_L3
+        static_fields:
+          phase: L3
+    behavior: HIGH_FREQ_1S
+    strategy: atomic_snapshot
+
+  - edm_event: FrequencyMeasured
+    samples:
+      - signal_id: frequency
+    behavior: HIGH_FREQ_1S
+    strategy: atomic_snapshot
+
+  - edm_event: PhaseAngleMeasured
+    samples:
+      - signal_id: angle_L1
+        static_fields:
+          phase: L1
+      - signal_id: angle_L2
+        static_fields:
+          phase: L2
+      - signal_id: angle_L3
+        static_fields:
+          phase: L3
+      - signal_id: angle_L2_relative_L1
+        static_fields:
+          phase: L2_REL_L1
+      - signal_id: angle_L3_relative_L1
+        static_fields:
+          phase: L3_REL_L1
+    behavior: HIGH_FREQ_1S
+    strategy: atomic_snapshot
+
+  - edm_event: CumulativeActiveEnergyRead
+    samples:
+      - signal_id: cumulative_active_energy_import
+    behavior: LOW_FREQ
+    strategy: atomic_snapshot
+    static_fields:
+      direction: IMPORT
+
+  - edm_event: CumulativeActiveEnergyRead
+    samples:
+      - signal_id: cumulative_active_energy_export
+    behavior: LOW_FREQ
+    strategy: atomic_snapshot
+    static_fields:
+      direction: EXPORT

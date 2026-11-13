@@ -1,0 +1,16 @@
+# miniapps/apps_edge/config/connector.yaml
+# EE-08-F8-US1 schema. ${VAR} placeholders resolved from process environment.
+# Source .env before running (see .env.example at repo root).
+
+edm:
+  connector_id: edm_demo_01
+  tenant_id: default
+
+cloud:
+  endpoint: ${AWS_IOT_ENDPOINT}
+  port: 8883
+  topic_template: "edm/{connector_id}/reports"
+  tls:
+    ca: ${AWS_IOT_CA_PATH}
+    cert: ${AWS_IOT_CERT_PATH}
+    key: ${AWS_IOT_KEY_PATH}

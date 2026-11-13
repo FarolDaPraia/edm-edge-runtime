@@ -1,0 +1,11 @@
+app:
+  name: bitShake
+  version: 1.0.0
+  type: hardware_adapter
+
+report:
+  application_name: hw_adapter_bitshake
+
+subscriptions: []
+
+commands: false

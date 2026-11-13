@@ -1,0 +1,16 @@
+# EE-08-F8-US1 — Beispiel connector.yaml
+# Kopiere nach /etc/edm/connector.yaml (Linux) bzw. ein passendes Pfad-Ziel.
+# ${VAR}-Platzhalter werden aus der Edge-env-File / Prozess-Environment ersetzt.
+
+edm:
+  connector_id: edm_demo_01
+  tenant_id: demo
+
+cloud:
+  endpoint: ${AWS_IOT_ENDPOINT}
+  port: 8883
+  topic_template: "edm/{connector_id}/reports"
+  tls:
+    ca: ${AWS_IOT_CA_PATH}
+    cert: ${AWS_IOT_CERT_PATH}
+    key: ${AWS_IOT_KEY_PATH}

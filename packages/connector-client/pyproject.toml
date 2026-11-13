@@ -1,0 +1,28 @@
+[project]
+name = "connector-client"
+version = "0.1.0"
+description = "Connector Client — MQTT egress zu EDM Tenant Hub (EE-04, EE-08)"
+requires-python = ">=3.12"
+dependencies = [
+    "core",
+    "miniapp-frame",
+    "paho-mqtt>=2.1",
+    "protobuf>=5.27",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "grpcio-tools>=1.66",
+]
+
+[build-system]
+requires = ["hatchling", "grpcio-tools>=1.66"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/connector_client"]
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"

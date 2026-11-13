@@ -1,0 +1,12 @@
+app:
+  name: raw-recorder
+  version: 0.1.0
+  type: mini_app
+
+report:
+  application_name: raw_data_recorder
+
+subscriptions:
+  - event_name: "*"
+
+commands: false

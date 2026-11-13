@@ -1,0 +1,23 @@
+# EE-07 Doku-Artefakt — wird in EE-07 NICHT geladen.
+# Subscriptions kommen aus `BitShakeConsoleApp.subscriptions` (Code).
+# Post-MVP: Boot-Flow liest /etc/edm/apps/*.yaml, pullt vollständige app.yaml
+# vom Cloud Hub. Siehe Spec EE-07-F9-US2 + 3G Section 6.2.
+
+app:
+  name: bitshake_console
+  version: "0.1.0"
+  type: mini_app
+  description: >-
+    EE-07 Walking Skeleton — gibt bitShake MeasurementEvents formatiert auf der Console aus.
+
+subscriptions:
+  - event_name: VoltageMeasured
+  - event_name: CurrentMeasured
+  - event_name: PhaseActivePowerMeasured
+  - event_name: PhaseAngleMeasured
+  - event_name: TotalActivePowerMeasured
+  - event_name: FrequencyMeasured
+  - event_name: CumulativeActiveEnergyRead
+
+commands:
+  accepts: false

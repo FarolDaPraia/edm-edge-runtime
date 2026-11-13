@@ -1,0 +1,23 @@
+[project]
+name = "hw-adapter-bitshake"
+version = "0.1.0"
+description = "Hardware Adapter: bitShake (ex-smartmeterreader-mt631) — MQTT / Tasmota"
+requires-python = ">=3.12"
+dependencies = [
+    "adapter",
+    "miniapp-frame",
+    "connector-client",
+]
+
+[project.scripts]
+hw-bitshake = "run:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+include = ["run.py", "config.yaml", "app.yaml"]
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true

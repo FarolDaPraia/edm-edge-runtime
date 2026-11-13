@@ -1,0 +1,48 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+.venv/
+venv/
+.env
+.env.local
+
+# Secrets / certs
+certs/
+*.pem
+*.key
+*.cert
+
+# uv
+.uv/
+uv.lock
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+
+# Runtime data
+data/
+*.parq
+*.ok
+
+# Local test artifacts
+.tmp/
+
+#clude
+.claude/
