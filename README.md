@@ -51,7 +51,7 @@ audits, it never controls), semantic mapping kept separate from protocol details
 3. AI agents implement a story; a human reviews against the acceptance criteria.
 4. Code is checked against the spec again before the next story ("reality check").
 
-Details and the story-to-module mapping: [`docs/SPEC-TRACEABILITY.md`](docs/SPEC-TRACEABILITY.md). Product context and customer stories: [`docs/VISION.md`](docs/VISION.md).
+Details and the story-to-module mapping: [`docs/SPEC-TRACEABILITY.md`](docs/SPEC-TRACEABILITY.md). Product context and customer stories: [`docs/VISION.md`](docs/VISION.md). Overview slides: [`docs/edm-edge-runtime-overview.pdf`](docs/edm-edge-runtime-overview.pdf).
 
 ## Development
 
