@@ -5,7 +5,7 @@ adapter:
 hardware:
   transport:
     type: mqtt
-    broker: "192.168.178.63"
+    broker: "localhost"
     port: 1883
     topic: "tele/smr/#"
   format:
