@@ -6,7 +6,7 @@ the full walking-skeleton smoke test is EE-07-F10.
 
 Usage:
     uv run python scripts/test_mqtt_transport.py
-    uv run python scripts/test_mqtt_transport.py --broker 192.168.178.63 --topic "tele/smr/#"
+    uv run python scripts/test_mqtt_transport.py --broker localhost --topic "tele/smr/#"
 
 Requirements:
     - Local MQTT broker reachable at the configured address
@@ -23,7 +23,7 @@ import sys
 
 from adapter.ingest.transport.mqtt import MqttTransport
 
-DEFAULT_BROKER = "192.168.178.63"
+DEFAULT_BROKER = "localhost"
 DEFAULT_PORT = 1883
 DEFAULT_TOPIC = "tele/smr/#"
 DEFAULT_DURATION_S = 30.0
